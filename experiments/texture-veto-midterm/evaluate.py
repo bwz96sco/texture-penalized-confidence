@@ -88,7 +88,7 @@ def summarize(rows, convention, freeze, blind, scale, recorded):
     masks = {name: cut(s) for name, s in scores.items()}
     arms = {}
     for name, m in masks.items():
-        risk = metrics.selective_risk(scores[name], correct, .8)  # the retained results' risk definition
+        risk = metrics.selective_risk(scores[name], correct, .8)
         assert abs(risk - float(error[m].mean())) < 1e-12
         arms[name] = {'n_accepted': int(m.sum()), 'n_accepted_wrong': int((m & error).sum()), 'risk': risk,
                       'false_cloud': int((m & main & ~truth).sum()), 'missed_cloud': int((m & ~main & truth).sum()),
@@ -136,8 +136,8 @@ def decide(a):
     if not all(c[f'veto-zl vs {ref}']['gain_ci'][0] > 0 for ref in GATES):
         return 'row 2, control signal fails: zero-label rule alone; texture reported as a known development check'
     if c['veto-zl-blind vs zero-label']['gain_points'] > 0.5 * gain:
-        return 'row 3, gain not carried by class targeting: report; the user decides the framing; no automatic S2 test'
-    return "row 4, two-part method candidate: propose freezing veto-zl and one S2 test with complete timing, on the user's go"
+        return 'row 3, the class-blind control retains more than half of the gain; defer S2 testing'
+    return "row 4, retain veto-zl as a candidate for a frozen S2 evaluation with end-to-end timing"
 
 
 def analyze(blind=None):

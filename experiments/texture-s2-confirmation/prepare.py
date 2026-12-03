@@ -17,7 +17,7 @@ from threadpoolctl import threadpool_limits
 
 sys.path.insert(0, str(Path(__file__).parent))
 from pipeline import ROOT, members, mlstac, patch  # noqa: E402
-from frozen import sha256  # noqa: E402  (texture-s2-supplementary)
+from frozen import sha256  # noqa: E402
 
 SUPPLEMENTARY = ROOT / 'tasks/texture-s2-supplementary/evidence'
 POPULATION = ROOT / 'tasks/untouched-s2-population/evidence'

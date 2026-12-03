@@ -1,4 +1,4 @@
-"""Complete the same object with four disjoint ranges, as in the earlier room run."""
+"""Download the pinned CloudSEN12+ test object in four disjoint ranges."""
 import json
 import os
 import shutil

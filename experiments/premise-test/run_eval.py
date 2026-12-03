@@ -25,7 +25,6 @@ os.makedirs(evid, exist_ok=True); os.makedirs(runs, exist_ok=True)
 torch.set_num_threads(8)
 torch.use_deterministic_algorithms(True)
 
-# --- the freeze must be committed and unchanged; the frozen values govern -------------------
 rel = os.path.relpath(os.path.abspath(freeze_path), os.getcwd())
 SMOKE = os.environ.get("PREMISE_SMOKE") == "1"  # pre-freeze code test on SPARCS-derived stand-ins only
 if not SMOKE and (subprocess.run(["git", "ls-files", "--error-unmatch", rel], capture_output=True).returncode
@@ -64,7 +63,7 @@ def write_csv(path, rows):
             w.writerow([fmt(v) for v in r.values()])
 
 
-# --- source reference: the 16 SPARCS development subscenes ------------------------------------
+# Source reference on the 16 SPARCS development subscenes.
 src_rows = []
 for n in sorted(split["dev"]):
     x = np.load(f"{sparcs_dir}/{n}_toa.npy"); lab = np.load(f"{sparcs_dir}/{n}_labels.npy")
@@ -78,7 +77,7 @@ for n in sorted(split["dev"]):
                          "conf": s["conf"][t], "ens": s["ens"][t], "violations": int(s["violations"][t])})
 write_csv(f"{evid}/tiles-source-ref.csv", src_rows)
 
-# --- shift-v0: 38 HYPSO-1 captures ---------------------------------------------------------------
+# Cross-sensor evaluation on 38 HYPSO-1 captures.
 tgt_rows, feats, clean = [], [], {}
 cloud_pixels = cloud_saturated = 0
 for cap in captures:
@@ -107,7 +106,7 @@ for cap in captures:
 write_csv(f"{evid}/tiles-shift-v0.csv", tgt_rows)
 np.savez(f"{runs}/probe-features.npz", X=np.array(feats), capture=np.array([r["capture"] for r in tgt_rows]))
 
-# --- faults on shift-v0 tiles, main model ------------------------------------------------------
+# Fault injection on the main model for the HYPSO-1 tiles.
 UNITS = [C.HIDDEN, C.HIDDEN, 3]
 
 
@@ -171,7 +170,6 @@ for kind, fn, seed_k in (("transient", transient_pass, 0), ("persistent", persis
     fault_rows += rows
 write_csv(f"{evid}/faults-shift-v0.csv", fault_rows)
 
-# --- metrics ---------------------------------------------------------------------------------------
 cap_arr = np.array([r["capture"] for r in tgt_rows])
 correct = np.array([r["correct"] for r in tgt_rows], bool)
 score = {"conf": np.array([r["conf"] for r in tgt_rows]), "ens": np.array([r["ens"] for r in tgt_rows])}
@@ -228,7 +226,6 @@ res["findings_paper"] = {
 }
 res["findings_paper"]["all_hold"] = all(res["findings_paper"][k]["holds"] for k in ("F1", "F2", "F3"))
 
-# secondary
 res["source_reference"] = {"n_subscenes": len(src_groups), "n_tiles": int(len(src_correct)),
                            "accuracy": float(src_correct.mean()),
                            "auroc_conf": metrics.auroc(src_conf, src_correct),

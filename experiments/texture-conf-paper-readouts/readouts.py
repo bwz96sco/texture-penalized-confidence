@@ -1,11 +1,10 @@
-"""Post hoc readouts on retained texture-conf outputs for the GRSL letter (read-only).
+"""Post hoc readouts for the GRSL letter.
 
 Run from the repository root:
     uv run --no-sync python -I experiments/texture-conf-paper-readouts/readouts.py
 
-Reads retained evidence files only and writes tasks/texture-conf-paper-readouts/evidence/readouts.json.
-No imagery, no model, no texture computation, no new arm, no interval. Every readout first rests on a
-reproduction of retained counts (R0); compute() asserts those reproductions.
+Uses retained per-tile records to reproduce the accepted-tile counts before
+computing the letter's readouts. Writes tasks/texture-conf-paper-readouts/evidence/readouts.json.
 """
 import csv
 import json
@@ -262,7 +261,7 @@ def r3(rows):
 
 
 def r5(rows):
-    """Cloud- and clear-call wrong shares within deciles of confidence over all untouched tiles (R5, 10 November)."""
+    """Cloud- and clear-call error rates by confidence decile on untouched tiles."""
     tiles = sorted(rows, key=lambda r: r['conf'])  # stable: ties keep stored order
     n = len(tiles)
     bins = []

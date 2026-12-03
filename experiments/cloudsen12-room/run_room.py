@@ -2,7 +2,7 @@
 
 Usage: python -I run_room.py MLSTAC_FILE METADATA_CSV MODELS PREMISE_EVIDENCE TASK_EVIDENCE
 Requires TASK_EVIDENCE/download.json with passes = true and the padding side found there. Writes
-room-tiles.csv and results.json to TASK_EVIDENCE. Runs once (contract, Stop conditions).
+room-tiles.csv and results.json to TASK_EVIDENCE.
 """
 import csv, hashlib, json, math, os, sys
 
@@ -62,7 +62,6 @@ with open(f"{evid}/room-tiles.csv", "w", newline="") as fh:
     for r in rows:
         w.writerow([repr(r[k]) if isinstance(r[k], float) else r[k] for k in cols])
 
-# --- measurement -------------------------------------------------------------------------------------
 t = {k: np.array([r[k] for r in rows]) for k in cols}
 pred = t["pred_cloud_frac"] >= CLOUD
 sat = (t["sat_frac"] > SAT_SHARE) & ~pred

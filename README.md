@@ -1,8 +1,8 @@
 # Texture-penalized confidence
 
 Code, trained weights, the frozen configuration and the region lists for the
-letter *Texture-Penalized Confidence for Accepting the Outputs of a
-Landsat-8-Trained Cloud Mask on Sentinel-2* (Bowen Zhang, Pengcheng Luo,
+letter *Texture-Penalized Confidence for Accepting Cloud-Mask Outputs
+Transferred From Landsat 8 to Sentinel-2* (Bowen Zhang, Pengcheng Luo,
 Hongjun Xie, Shujin Jia, Genke Yang and Jian Chu, 2026).
 
 A per-pixel cloud mask trained on Landsat 8 (SPARCS) is applied without
@@ -59,10 +59,8 @@ Each script takes its task directory as the first argument and writes to
 - The labelled HYPSO-1 captures (DataverseNO), used in development only.
 
 The scripts read data under `~/Data/onboard-acceptance`. The frozen records
-keep the absolute paths and commit hashes of the authors' run (paths under
-`/Users/zhangbowen/Data/onboard-acceptance`, commits of the authors' research
-repository, which is not published); to re-run, replace that path prefix with
-the local data directory.
+preserve the original run paths and research commit hashes. Image replay
+requires those paths to resolve to local copies of the data and weights.
 
 Per-tile features, labels and decisions are not included. With them in place,
 `check.py` recomputes each population's `results.json` exactly:

@@ -3,7 +3,7 @@ import contextlib, io
 
 import numpy as np
 
-# Landsat 8 OLI bands B1-B4 (nm), as fixed in eval-spec.md.
+# Landsat 8 OLI bands B1-B4 in nanometres.
 LANDSAT_BANDS = {"B1": (430, 450), "B2": (450, 510), "B3": (530, 590), "B4": (640, 670)}
 COEFF_TYPE = "moved"  # the hypso1-calibration package's documented default
 

@@ -29,7 +29,6 @@ def page(offset):
                     while chunk := response.read(65536):
                         chunks.append(chunk)
                     payload = b''.join(chunks)
-                # Check transport/JSON completeness before keeping the page.
                 __import__('json').loads(payload)
                 path.write_bytes(payload)
                 break
@@ -80,8 +79,6 @@ def prepare(task):
     write_csv(evidence / 'manifest.csv', selected)
     data.dump(evidence / 'freeze.json', freeze)
     data.dump(evidence / 'data-access.json', {
-        'authorization': 'User: create task and execute, after the explicit Pro test-ROI proposal on 17 October 2026.',
-        'supersedes': 'Earlier no-CloudSEN-test-download boundary only for this frozen task; HYPSO remains reserved.',
         'dataset_revision': REVISION, 'metadata_url_example': url, 'metadata_pages': 1 + len(other),
         'metadata_rows': nrows, 'label_percentage_fields_used': False,
         'official_test_509_patches': len(high), 'excluded_overlapping_roi_patches': len(excluded),
@@ -92,7 +89,7 @@ def prepare(task):
         'metadata_download_bytes': sum(p.stat().st_size for p in DATA_ROOT.glob('*.json')),
         'disk_free_bytes': shutil.disk_usage(DATA_ROOT).free,
         'new_directory': str(DATA_ROOT), 'script_outside_download_directory': True,
-        'license': 'CC0, existing INVENTORY and retained official dataset card',
+        'license': 'CC0',
         'execution': execution(started), 'images_opened': False, 'labels_opened': False})
     print({k: freeze[k] for k in ('n_patches', 'n_rois', 'n_tiles', 'expected_file_bytes')}, flush=True)
 

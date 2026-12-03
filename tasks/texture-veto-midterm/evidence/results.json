@@ -633,6 +633,6 @@
    }
   }
  },
- "decision": "row 4, two-part method candidate: propose freezing veto-zl and one S2 test with complete timing, on the user's go",
+ "decision": "row 4, retain veto-zl as a candidate for a frozen S2 evaluation with end-to-end timing",
  "scope": "development tiles only; already exposed; not confirmation"
 }

@@ -1,4 +1,4 @@
-"""Gate scores for a batch of tiles: the controls of BASELINES, computed on the main model's outputs.
+"""Confidence, ensemble and activation-range scores for a batch of tiles.
 
 conf-gate-0.70/v1: mean over pixels of the main model's top-class probability.
 selective-ood/v1:  minus the mean pixel entropy of the five members' averaged softmax.
@@ -24,7 +24,7 @@ def tile_scores(main, others, x_tiles, bounds=None, hook=None, keep_logits=False
         acts.append(a)
         return a
 
-    logits = scoring.forward_tiles(main, x_tiles, hook=record)          # (N, P, 3)
+    logits = scoring.forward_tiles(main, x_tiles, hook=record)
     p_main = torch.softmax(logits, dim=-1)
     pred = logits.argmax(-1)
     out = {

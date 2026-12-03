@@ -12,7 +12,7 @@ from pipeline import ROOT  # noqa: E402
 from frozen import cut, masks, matched, module, p_cloud_call, scores, sha256  # noqa: E402
 
 supplementary = module('confirmation_supplementary_evaluate', ROOT / 'experiments/texture-s2-supplementary/evaluate.py')
-COMPARISONS, decide = supplementary.COMPARISONS, supplementary.decide  # identical comparisons and decision rule
+COMPARISONS, decide = supplementary.COMPARISONS, supplementary.decide
 FREEZE_SHA256 = '8bfde43607cfdadc6c38fe1317264df054e85477898412d3ee68a18d0aeaecf7'
 
 
